@@ -67,17 +67,17 @@ BANKREF_EXTERN(VM_GUI_MENU)
 
 #define GUI_GLYPH_IS_TERMINATION(G)                           (((G).bank == GUI_GLYPH_TERMINATION) && ((G).ptr == 0))
 #define GUI_GLYPH_IS_SPACE(G)                                 ((G).bank == GUI_GLYPH_SPACE)
-#define GUI_GLYPH_IS_ESCAPE_RETURN(G)                         (((G).bank == 0) && ((unsigned char)(G).ptr == '\r'))
-#define GUI_GLYPH_IS_ESCAPE_NEW_LINE(G)                       (((G).bank == 0) && ((unsigned char)(G).ptr == '\n'))
-#define GUI_GLYPH_IS_ESCAPE_NEW_PAGE(G)                       (((G).bank == 0) && ((unsigned char)(G).ptr == '\f'))
-#define GUI_GLYPH_IS_ESCAPE_PLACEHOLDER(G)                    (((G).bank == 0) && ((unsigned char)(G).ptr == '%'))
-#define GUI_GLYPH_IS_ESCAPE_INT(G)                            (((G).bank == 0) && ((unsigned char)(G).ptr == 'd'))
-#define GUI_GLYPH_IS_ESCAPE_HEX(G)                            (((G).bank == 0) && ((unsigned char)(G).ptr == 'x'))
-#define GUI_GLYPH_IS_ESCAPE_CHAR(G)                           (((G).bank == 0) && ((unsigned char)(G).ptr == 'c'))
-#define GUI_GLYPH_IS_ESCAPE_PERCENT(G)                        (((G).bank == 0) && ((unsigned char)(G).ptr == '%'))
-#define GUI_GLYPH_IS_ESCAPE_SPECIAL(G)                        (((G).bank == 0) && ((unsigned char)(G).ptr == '\\'))
-#define GUI_GLYPH_IS_ESCAPE_STACK(G)                          (((G).bank == 0) && ((unsigned char)(G).ptr == '#'))
-#define GUI_GLYPH_IS_ESCAPE_BACKSLASH(G)                      (((G).bank == 0) && ((unsigned char)(G).ptr == '\\'))
+#define GUI_GLYPH_IS_ESCAPE_RETURN(G)                         (((G).bank == 0) && ((unsigned char)(G).ch == '\r'))
+#define GUI_GLYPH_IS_ESCAPE_NEW_LINE(G)                       (((G).bank == 0) && ((unsigned char)(G).ch == '\n'))
+#define GUI_GLYPH_IS_ESCAPE_NEW_PAGE(G)                       (((G).bank == 0) && ((unsigned char)(G).ch == '\f'))
+#define GUI_GLYPH_IS_ESCAPE_PLACEHOLDER(G)                    (((G).bank == 0) && ((unsigned char)(G).ch == '%'))
+#define GUI_GLYPH_IS_ESCAPE_INT(G)                            (((G).bank == 0) && ((unsigned char)(G).ch == 'd'))
+#define GUI_GLYPH_IS_ESCAPE_HEX(G)                            (((G).bank == 0) && ((unsigned char)(G).ch == 'x'))
+#define GUI_GLYPH_IS_ESCAPE_CHAR(G)                           (((G).bank == 0) && ((unsigned char)(G).ch == 'c'))
+#define GUI_GLYPH_IS_ESCAPE_PERCENT(G)                        (((G).bank == 0) && ((unsigned char)(G).ch == '%'))
+#define GUI_GLYPH_IS_ESCAPE_SPECIAL(G)                        (((G).bank == 0) && ((unsigned char)(G).ch == '\\'))
+#define GUI_GLYPH_IS_ESCAPE_STACK(G)                          (((G).bank == 0) && ((unsigned char)(G).ch == '#'))
+#define GUI_GLYPH_IS_ESCAPE_BACKSLASH(G)                      (((G).bank == 0) && ((unsigned char)(G).ch == '\\'))
 
 #define GUI_GLYPH_NO_ADVANCE                                  0x0000
 #define GUI_GLYPH_ADVANCE_WIDTH(G)                            ((UINT16)(G).ptr)
@@ -102,7 +102,10 @@ typedef struct glyph_t {
     // else if `bank == 1`, `ptr` is for advance size between two spaces;
     // else `bank == 0`, `ptr` is for codepoint.
     UINT8 bank;
-    UINT8 * ptr;
+    union {
+        UINT8 * ptr;
+        unsigned char ch;
+    };
     UINT8 size;
 } glyph_t;
 

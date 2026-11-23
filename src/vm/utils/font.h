@@ -35,7 +35,7 @@ void font_init(void);
     @return       Handle to the loaded font, which can be used with @ref font_set()
     @see font_init(), font_set(), gbdk_fonts
  */
-font_t font_load(void *font) OLDCALL;
+font_t font_load(const void *font) OLDCALL;
 
 /** Set the current font.
     @param font_handle   handle of a font returned by @ref font_load()

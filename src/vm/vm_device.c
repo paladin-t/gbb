@@ -150,7 +150,7 @@ __endasm;
 STATIC void load_default_font(void) NONBANKED {
     const UINT8 _save = CURRENT_BANK;
     SWITCH_ROM_BANK(BANK(BUILTIN)); // From builtin font.
-    font_load((void*)Font);
+    font_load((const void*)Font);
     SWITCH_ROM_BANK(_save);
 }
 
