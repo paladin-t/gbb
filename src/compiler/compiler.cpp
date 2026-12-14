@@ -545,7 +545,7 @@ namespace GBBASIC {
 #	define INPUT_BUTTON_START                                       0x80
 #	define INPUT_MOUSE_BUTTON_0                                     0x01
 #	define INPUT_MOUSE_BUTTON_1                                     0x02
-#	define INPUT_MOUSE_BUTTON_ANY                                   (INPUT_MOUSE_BUTTON_0 || INPUT_MOUSE_BUTTON_1)
+#	define INPUT_MOUSE_BUTTON_ANY                                   (INPUT_MOUSE_BUTTON_0 | INPUT_MOUSE_BUTTON_1)
 #endif /* INPUT_BUTTONS */
 
 #ifndef INPUT_HANDLERS
@@ -44505,7 +44505,7 @@ private:
 		const int beginning = (options.bank - 1) * options.bankSize + options.startAddress;
 		bytes->poke(beginning);
 		const int wrote = bytes->writeBytes(compiled.get()); // Write the compiled bytecode.
-		const int rest = options.bankSize - wrote % options.bankSize;
+		const int rest = (wrote == options.bankSize) ? 0 : (options.bankSize - wrote % options.bankSize);
 		bool resized = bytes->peek() > rom->count();
 		if (resized && (int)bytes->count() >= options.romMaxSize) {
 			const Error err("ROM overflow", false);
